@@ -1,0 +1,17 @@
+# Prerendered pages ship as /fees/ebay.html and are served at /fees/ebay.
+# These rules send the trailing-slash form to the URL used by the canonical
+# tags and sitemap.xml, so each page has exactly one address. Concrete paths
+# only — a catch-all rewrite is what Cloudflare rejects as an infinite loop.
+
+/fees/ /fees 301
+/fees/ebay/ /fees/ebay 301
+/fees/stockx/ /fees/stockx 301
+/fees/goat/ /fees/goat 301
+/fees/grailed/ /fees/grailed 301
+/fees/chrono24/ /fees/chrono24 301
+/fees/poshmark/ /fees/poshmark 301
+/fees/depop/ /fees/depop 301
+/fees/vinted/ /fees/vinted 301
+/privacy/ /privacy 301
+/terms/ /terms 301
+/disclosure/ /disclosure 301

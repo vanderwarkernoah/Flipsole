@@ -7,8 +7,9 @@
  *
  * This step renders each page with react-dom/server, swaps the markup into a
  * copy of the built index.html and writes it to the path Cloudflare Pages
- * serves for that URL (/fees/ebay -> dist/fees/ebay/index.html). The browser
- * still boots the same bundle and takes over the now-empty container.
+ * serves for that URL (/fees/ebay -> dist/fees/ebay.html, served as
+ * /fees/ebay). The browser still boots the same bundle and takes over the
+ * cleared container.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -53,7 +54,10 @@ for (const path of PRERENDER_PATHS) {
   );
   html = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
 
-  const target = path === "/" ? join(DIST, "index.html") : join(DIST, path, "index.html");
+  // Flat files, not directory indexes: Pages serves /fees/ebay from
+  // fees/ebay.html with a 200, whereas fees/ebay/index.html makes it 308 to
+  // /fees/ebay/ — a redirect that then contradicts the no-slash canonical.
+  const target = path === "/" ? join(DIST, "index.html") : join(DIST, `${path}.html`);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html, "utf8");
   written.push(`${path} (${markup.length} bytes of markup)`);
