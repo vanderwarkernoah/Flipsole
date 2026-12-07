@@ -1,3 +1,0 @@
-# Single-page app: /fees, /fees/<market>, /privacy, /terms and /disclosure are
-# client-side routes, so any deep link (or refresh) must return the shell.
-/* /index.html 200
