@@ -2110,6 +2110,16 @@ a.brand {
   background: rgba(255, 74, 23, 0.05);
 }
 
+.compare__tag--calm {
+  background: #eceae1;
+  color: #6d6a5c;
+}
+
+.compare__filter {
+  display: inline-flex;
+  margin-bottom: 16px;
+}
+
 .compare__tag {
   margin-left: 8px;
   padding: 2px 7px;

@@ -1,6 +1,6 @@
 import { FEES } from "./fees";
 import { guideFor } from "./listingKit";
-import { netPayout, profitOf } from "./lots";
+import { netPayout, profitOf, type Category } from "./lots";
 
 /**
  * A marketplace Flipsole can point you at in both directions: the screen where
@@ -74,6 +74,14 @@ export const SHOP_GUIDES: ShopGuide[] = [
 export interface SellRow {
   slug: string;
   name: string;
+  /** What this platform actually stocks — the filter that makes the table useful. */
+  category: Category;
+  /**
+   * eBay sells sneakers, watches and clothing alike, so a category filter must
+   * not hide it. The single `category` on a fee page is a preset for its
+   * calculator, not a statement about what the marketplace stocks.
+   */
+  universal: boolean;
   fee: number;
   feeAmount: number;
   net: number;
@@ -88,6 +96,8 @@ export function sellRows(price: number, cost: number, ship: number): SellRow[] {
     return {
       slug: market.slug,
       name: market.name,
+      category: market.category,
+      universal: market.slug === "ebay",
       fee: market.fee,
       feeAmount: (price * market.fee) / 100,
       net: netPayout(price, market.fee, ship),

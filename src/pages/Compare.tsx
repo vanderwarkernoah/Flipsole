@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { money, pct, signedMoney } from "../lib/lots";
+import { CATEGORIES, money, pct, signedMoney, type Category } from "../lib/lots";
 import { FEES } from "../lib/fees";
 import { SHOP_GUIDES, sellRows, searchUrlFor } from "../lib/compare";
 import { PAGE_META } from "../lib/meta";
@@ -28,12 +28,17 @@ export function ComparePage() {
   const [cost, setCost] = useState("150");
   const [ship, setShip] = useState("12");
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<"all" | Category>("all");
 
   const p = num(price);
   const c = num(cost);
   const sh = num(ship);
 
-  const rows = useMemo(() => sellRows(p, c, sh), [p, c, sh]);
+  const allRows = useMemo(() => sellRows(p, c, sh), [p, c, sh]);
+  const rows =
+    category === "all"
+      ? allRows
+      : allRows.filter((row) => row.universal || row.category === category);
   const best = rows[0];
   const losers = rows.filter((row) => row.profit < 0);
 
@@ -73,6 +78,28 @@ export function ComparePage() {
 
       {mode === "sell" ? (
         <div className="fees__panel">
+          <div className="tabs compare__filter" role="tablist" aria-label="What are you selling">
+            <button
+              role="tab"
+              aria-selected={category === "all"}
+              className={`tabs__item ${category === "all" ? "is-active" : ""}`}
+              onClick={() => setCategory("all")}
+            >
+              Everything
+            </button>
+            {CATEGORIES.map((c) => (
+              <button
+                key={c.key}
+                role="tab"
+                aria-selected={category === c.key}
+                className={`tabs__item ${category === c.key ? "is-active" : ""}`}
+                onClick={() => setCategory(c.key)}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+
           <div className="grid">
             <label className="field">
               <span className="field__label">Your asking price</span>
@@ -144,7 +171,10 @@ export function ComparePage() {
                     <a className="fees__inline" href={`/fees/${row.slug}`}>
                       {row.name}
                     </a>
-                    {index === 0 && <span className="compare__tag">best net</span>}
+                    {index === 0 && <span className="compare__tag">highest net</span>}
+                    {row.fee === 0 && (
+                      <span className="compare__tag compare__tag--calm">buyer pays the fee</span>
+                    )}
                   </td>
                   <td className="num">{feeLabel(row.fee)}</td>
                   <td className="num">{money(row.net)}</td>
@@ -174,11 +204,14 @@ export function ComparePage() {
             {c <= 0
               ? "Add what you paid to turn the payout into profit."
               : losers.length === 0
-                ? `Every marketplace clears a profit at ${money(p)}. ${best.name} keeps the most at ${money(best.net)}.`
+                ? `At ${money(p)}, ${best.name} keeps the most: ${money(best.net)}.`
                 : `${losers.length} of these lose money at ${money(p)}: ${losers
                     .map((row) => row.name)
-                    .join(", ")}. ${best.name} keeps the most at ${money(best.net)}.`}{" "}
-            Preset fees, before tax and payment processing. Open a calculator to use your real rate.
+                    .join(", ")}.`}{" "}
+            This orders by who takes the smallest cut, not by where the item will sell. Every preset
+            is a percentage of the same price, so the order holds at any price you type — and on
+            Vinted your buyer pays the fee instead, which caps the ask you can get away with. Use
+            the category filter to drop platforms that do not stock this kind of item.
           </p>
         </div>
       ) : (
@@ -238,13 +271,16 @@ export function ComparePage() {
       )}
 
       <section className="fees__prose">
-        <h2>Why the same item pays differently in each place</h2>
+        <h2>Why the order barely moves with the price</h2>
         <p>
-          A sale is not one number. The commission differs by marketplace and by category, the
-          shipping you cover differs by who pays the label, and the same $220 ask can be a healthy
-          flip in one column and a loss in another. The table above is that arithmetic for all eight
-          at once — the order changes as soon as you edit the price, which is the point: the
-          marketplace you list on is a decision, not a habit.
+          Every preset in this table is a percentage of the same number, so doubling the price
+          doubles every fee and the ranking barely shifts. Vinted sits at the top because sellers pay
+          nothing there — the buyer pays a protection fee on top instead, which quietly caps the ask
+          your item can carry. Poshmark's flat 20% sinks to the bottom for the same reason it is easy
+          to understand. What the table cannot know is demand: a $700 watch does not sell on Vinted at
+          any fee, and a $12 shirt is not worth listing on Chrono24. Pick the category above to drop
+          the platforms that do not stock the thing you are holding, and open a calculator when your
+          real payout differs from the preset.
         </p>
 
         <h2>Where to look when you are the buyer</h2>
