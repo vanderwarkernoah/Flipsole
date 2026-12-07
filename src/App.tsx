@@ -17,6 +17,8 @@ import {
 import { SEED_LOTS } from "./lib/seed";
 import { clearLots, loadLots, saveLots } from "./lib/storage";
 import { track } from "./lib/analytics";
+import { useMeta } from "./lib/useMeta";
+import { PAGE_META } from "./lib/meta";
 
 type Filter = "all" | LotStatus;
 type CategoryFilter = "all" | Category;
@@ -43,6 +45,8 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [undo, setUndo] = useState<Lot | null>(null);
   const [listing, setListing] = useState<Lot | null>(null);
+
+  useMeta(PAGE_META.home.title, PAGE_META.home.description);
 
   useEffect(() => {
     setLots(loadLots());
@@ -126,6 +130,12 @@ export default function App() {
     );
     track(exists ? "item_updated" : "item_added", { category: lot.category, status: lot.status });
     setEditor(null);
+  }
+
+  /** Called from the listing kit once the item is actually live somewhere. */
+  function markListed(lot: Lot, marketplace: string, feePct: number) {
+    save({ ...lot, status: "listed", marketplace, feePct });
+    setListing(null);
   }
 
   function remove(lot: Lot) {
@@ -311,6 +321,45 @@ export default function App() {
           </>
         )}
 
+        <section className="about" aria-labelledby="about-title">
+          <p className="eyebrow">The resale ledger</p>
+          <h2 id="about-title">Every flip, priced before you list it</h2>
+          <p>
+            Flipsole is a resale ledger for sneakers, watches and clothing: part resale tracker, part
+            reselling calculator. It keeps what you paid, what the marketplace takes and what
+            shipping costs next to every item, so profit is worked out before you list rather than
+            after the payout lands.
+          </p>
+          <div className="about__cols">
+            <div>
+              <h3>Track the money</h3>
+              <p>
+                Capital in stock, profit at ask, realized profit and return on sold items,
+                recalculated as you go. No spreadsheet formulas to break.
+              </p>
+            </div>
+            <div>
+              <h3>Cross-list without double counting</h3>
+              <p>
+                Open a listing kit per item: a title and description shaped for the platform, the
+                condition and size to pick, and the net after its fee. Paste it into eBay, StockX,
+                GOAT, Depop, Grailed, Poshmark, Vinted or Chrono24 — one ledger entry stays behind.
+              </p>
+            </div>
+            <div>
+              <h3>Know the fee first</h3>
+              <p>
+                Eight <a href="/fees">marketplace fee calculators</a> show what each platform
+                actually pays out, before you commit to a price.
+              </p>
+            </div>
+          </div>
+          <p className="about__fine">
+            Free, no account, and nothing leaves this browser: inventory is stored in local storage
+            on this device, and the CSV exports are yours to keep.
+          </p>
+        </section>
+
         <footer className="site-foot">
           <div className="site-foot__links">
             <span>Fee calculators</span>
@@ -345,7 +394,9 @@ export default function App() {
         />
       )}
 
-      {listing && <ListingSheet lot={listing} onClose={() => setListing(null)} />}
+      {listing && (
+        <ListingSheet lot={listing} onClose={() => setListing(null)} onMarkListed={markListed} />
+      )}
 
       {undo && (
         <div className="toast" role="status">

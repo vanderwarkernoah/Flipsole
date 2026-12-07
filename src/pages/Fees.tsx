@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { breakEven, money, netPayout, pct, profitOf, signedMoney } from "../lib/lots";
 import { FEES, feeMarketBySlug, type FeeMarket } from "../lib/fees";
 import { useMeta } from "../lib/useMeta";
+import { PAGE_META, feeMeta } from "../lib/meta";
 import { track } from "../lib/analytics";
 
 function num(value: string): number {
@@ -106,7 +107,8 @@ function Ladder({ market, sale, cost, fee, ship }: {
 }
 
 export function FeeCalculatorPage({ market }: { market: FeeMarket }) {
-  useMeta(`${market.h1} — what you keep after fees | Flipsole`, market.blurb);
+  const meta = feeMeta(market);
+  useMeta(meta.title, meta.description);
 
   const [sale, setSale] = useState("120");
   const [cost, setCost] = useState("70");
@@ -291,10 +293,8 @@ export function FeeCalculatorPage({ market }: { market: FeeMarket }) {
 }
 
 export function FeesIndex() {
-  useMeta(
-    "Resale fee calculators — eBay, StockX, GOAT, Grailed, Chrono24 and more | Flipsole",
-    "Free calculators for what you keep after marketplace fees and shipping on eBay, StockX, GOAT, Grailed, Chrono24, Poshmark, Depop and Vinted.",
-  );
+  const meta = PAGE_META.fees;
+  useMeta(meta.title, meta.description);
 
   const [price, setPrice] = useState("120");
   const p = num(price);
@@ -302,7 +302,7 @@ export function FeesIndex() {
   return (
     <Shell>
       <p className="eyebrow">Free calculators</p>
-      <h1 className="fees__h1">What do you actually keep?</h1>
+      <h1 className="fees__h1">Resale fee calculators: what do you actually keep?</h1>
       <p className="fees__lede">
         Every resale platform takes its cut before you see the money. Pick a marketplace, put in your
         cost and price, and see the profit you keep — not the sale price you brag about.
@@ -368,6 +368,37 @@ export function FeesIndex() {
           </a>
         ))}
       </div>
+
+      <section className="fees__prose">
+        <h2>How to use a reselling calculator</h2>
+        <p>
+          Every calculator here answers the same question: after the marketplace takes its cut, what
+          is left? The order you enter the numbers in matters more than the numbers themselves.
+        </p>
+        <ol>
+          <li>
+            <b>Use the price you expect to accept</b>, not the ask you post. Offers are normal on
+            every resale platform, so the sale price is the only one that pays you.
+          </li>
+          <li>
+            <b>Use the fee your last payout implied.</b> The presets are starting points; category,
+            seller level and payment processing can move the real rate several points.
+          </li>
+          <li>
+            <b>Add the shipping you actually pay.</b> A free-shipping listing is a discount plus a
+            label cost, and both come out of your side of the sale.
+          </li>
+        </ol>
+
+        <h2>Why the sale price is not the profit</h2>
+        <p>
+          A $120 sale at a 13.25% fee and $12 of shipping leaves about $92 before you count the cost
+          of the item. If you paid $70, the flip made roughly $22 — a 31% return, not the $50 the
+          price tag suggests. That gap is the whole argument for keeping a ledger:{" "}
+          <a href="/">Flipsole</a> holds the cost, fee and shipping for every item, so the same
+          arithmetic runs before you buy the next one instead of after the payout.
+        </p>
+      </section>
     </Shell>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useMeta } from "../lib/useMeta";
+import { PAGE_META } from "../lib/meta";
 import { CONTACT_EMAIL } from "../lib/site";
 
 const CONTACT = CONTACT_EMAIL;
@@ -39,10 +40,8 @@ function LegalShell({ children }: { children: ReactNode }) {
 }
 
 export function PrivacyPage() {
-  useMeta(
-    "Privacy — Flipsole",
-    "What Flipsole stores in your browser, what leaves your device, and what it never does with your data.",
-  );
+  const meta = PAGE_META.privacy;
+  useMeta(meta.title, meta.description);
 
   return (
     <LegalShell>
@@ -114,10 +113,8 @@ export function PrivacyPage() {
 }
 
 export function TermsPage() {
-  useMeta(
-    "Terms — Flipsole",
-    "The terms for using Flipsole: estimates, no warranty, and what the fee and profit figures do and do not mean.",
-  );
+  const meta = PAGE_META.terms;
+  useMeta(meta.title, meta.description);
 
   return (
     <LegalShell>
@@ -173,10 +170,8 @@ export function TermsPage() {
 }
 
 export function DisclosurePage() {
-  useMeta(
-    "Affiliate disclosure — Flipsole",
-    "Flipsole earns a commission on some marketplace links. Here is exactly which ones, and what it does not affect.",
-  );
+  const meta = PAGE_META.disclosure;
+  useMeta(meta.title, meta.description);
 
   return (
     <LegalShell>
@@ -192,11 +187,13 @@ export function DisclosurePage() {
       <h2>Where these links appear</h2>
       <ul>
         <li>
-          The <b>List</b> action on an item opens a search on the marketplaces that fit that category.
+          The <b>List</b> action on an item builds a listing kit for the marketplaces that fit that
+          category, and opens those marketplaces' own search and listing pages.
         </li>
         <li>
           Where a marketplace programme provides one, that link carries a tracking parameter
-          identifying Flipsole as the referrer.
+          identifying Flipsole as the referrer. The listing form itself does not depend on it — the
+          kit is copy and paste, and you can list without using any tagged link.
         </li>
       </ul>
 
