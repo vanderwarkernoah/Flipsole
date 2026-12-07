@@ -15,6 +15,11 @@ export interface ListingTarget {
    * then continue to ship plain.
    */
   awinMid?: string;
+  /**
+   * Parameters the programme's own link generator adds next to the tracking
+   * id. Copied verbatim so our links match the ones the network hands out.
+   */
+  extraParams?: Record<string, string>;
 }
 
 /**
@@ -25,7 +30,7 @@ export interface ListingTarget {
  * eBay: Partner Network campaign id (campid). Others: whatever the network hands you.
  */
 export const AFFILIATE_IDS: Record<string, string> = {
-  ebay: "",
+  ebay: "5339274648",
   stockx: "",
   goat: "",
   grailed: "",
@@ -61,6 +66,13 @@ export const LISTING_TARGETS: ListingTarget[] = [
     slug: "ebay",
     categories: ["sneakers", "watches", "clothing"],
     affiliateParam: "campid",
+    extraParams: {
+      mkcid: "1",
+      mkrid: "711-53200-19255-0",
+      siteid: "0",
+      toolid: "10001",
+      mkevt: "1",
+    },
     search: (q) => `https://www.ebay.com/sch/i.html?_nkw=${enc(q)}`,
   },
   {
@@ -129,5 +141,10 @@ export function listingUrl(target: ListingTarget, lot: Lot): string {
   if (target.awinMid !== undefined) return awinLink(target.awinMid, url.toString());
   const id = AFFILIATE_IDS[target.slug];
   if (id && target.affiliateParam) url.searchParams.set(target.affiliateParam, id);
+  if (id && target.extraParams) {
+    for (const [key, value] of Object.entries(target.extraParams)) {
+      url.searchParams.set(key, value);
+    }
+  }
   return url.toString();
 }
