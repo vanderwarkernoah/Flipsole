@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     id: "deploy",
     title: "Put it online",
-    body: "Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git, and pick this repo. Build command bun run build, output directory dist. The first build appears at a *.pages.dev address.",
+    body: "Fastest, and needs no repo: Workers & Pages → Create → Pages → Upload assets, then drag the dist folder in. Live in about a minute. If you would rather have automatic deploys, push this folder to GitHub first, then use Connect to Git with the build settings below.",
     href: "https://dash.cloudflare.com/?to=/:account/workers-and-pages",
     hrefLabel: "Open Cloudflare Pages",
     copy: "Build command: bun run build\nOutput directory: dist",
