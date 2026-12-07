@@ -195,6 +195,21 @@ export default function App() {
           </p>
         </section>
 
+        <ul className="freebar" aria-label="What Flipsole costs">
+          <li>
+            <b>$0, forever</b>
+            <span>No subscription, no 14-day trial, no card.</span>
+          </li>
+          <li>
+            <b>No account</b>
+            <span>Open the page and log the next item.</span>
+          </li>
+          <li>
+            <b>Nothing uploaded</b>
+            <span>Inventory stays in this browser, on this device.</span>
+          </li>
+        </ul>
+
         <section className="stats" aria-label="Ledger summary">
           <article className="stat">
             <p className="stat__label">Capital in stock</p>
@@ -350,7 +365,8 @@ export default function App() {
               <h3>Know the fee first</h3>
               <p>
                 Eight <a href="/fees">marketplace fee calculators</a> show what each platform
-                actually pays out, before you commit to a price.
+                actually pays out, before you commit to a price — or compare all eight side by side
+                in <a href="/compare">where to sell it</a>.
               </p>
             </div>
           </div>
@@ -368,6 +384,7 @@ export default function App() {
             <a href="/fees/chrono24">Chrono24</a>
             <a href="/fees/poshmark">Poshmark</a>
             <a href="/fees">All eight</a>
+            <a href="/compare">Where to sell / buy</a>
           </div>
           <p className="site-foot__fine">
             Some marketplace links are affiliate links; Flipsole may earn a commission at no cost to

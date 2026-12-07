@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import App from "./App";
 import { FeeCalculatorPage, FeesIndex } from "./pages/Fees";
+import { ComparePage } from "./pages/Compare";
 import { DisclosurePage, PrivacyPage, TermsPage } from "./pages/Legal";
 import { LaunchPage } from "./pages/Launch";
 import { FEES, feeMarketBySlug } from "./lib/fees";
@@ -36,6 +37,9 @@ export function routeFor(pathname: string): Route {
   if (path === "/disclosure") {
     return { path, element: <DisclosurePage />, meta: PAGE_META.disclosure };
   }
+  if (path === "/compare") {
+    return { path, element: <ComparePage />, meta: PAGE_META.compare };
+  }
   if (market) {
     return { path, element: <FeeCalculatorPage market={market} />, meta: feeMeta(market) };
   }
@@ -49,6 +53,7 @@ export function routeFor(pathname: string): Route {
 export const PRERENDER_PATHS: string[] = [
   "/",
   "/fees",
+  "/compare",
   ...FEES.map((market) => `/fees/${market.slug}`),
   "/privacy",
   "/terms",

@@ -23,6 +23,11 @@ export const PAGE_META = {
     description:
       "A free reselling calculator for every marketplace: enter cost, sale price and shipping to see the fee taken and the profit you keep on eBay, StockX, GOAT, Grailed, Chrono24, Poshmark, Depop and Vinted.",
   },
+  compare: {
+    title: "Where to sell it, where to buy it — 8 resale marketplaces compared | Flipsole",
+    description:
+      "Enter a price once and see what you keep on eBay, StockX, GOAT, Grailed, Chrono24, Poshmark, Depop and Vinted — then turn it around and search all eight for something to buy. Free, no account.",
+  },
   privacy: {
     title: "Privacy — Flipsole",
     description:

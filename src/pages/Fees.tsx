@@ -15,7 +15,7 @@ function feeLabel(value: number): string {
   return `${Math.round(value * 100) / 100}%`;
 }
 
-function Shell({ children }: { children: ReactNode }) {
+export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="app">
       <header className="topbar">
