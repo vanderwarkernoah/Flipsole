@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /launch
+
+Sitemap: https://flipsole.com.de/sitemap.xml
