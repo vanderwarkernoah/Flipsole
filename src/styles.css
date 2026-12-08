@@ -2120,6 +2120,30 @@ a.brand {
   margin-bottom: 16px;
 }
 
+.compare__scroll {
+  overflow-x: auto;
+}
+
+.compare__landed td {
+  vertical-align: top;
+}
+
+.compare__input {
+  width: 78px;
+  padding: 6px 8px;
+  border: 1px solid #ddd8c8;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.compare__landed .compare__note {
+  display: block;
+  margin-top: 2px;
+}
+
 .compare__tag {
   margin-left: 8px;
   padding: 2px 7px;
